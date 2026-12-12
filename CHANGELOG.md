@@ -2,6 +2,12 @@
 
 Notable changes to the Dotidot plugin, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Each release is headed by the plugin version and date, such as `## [0.1.0] - 2026-11-14`, and names each skill whose version changed, such as `check-permissions` 0.1.0.
 
+## [0.1.5] - 2026-12-12
+
+### Fixed
+
+- Moved the repository's contributor instructions out of the plugin source submitted to the Claude directory.
+
 ## [0.1.4] - 2026-11-15
 
 ### Changed

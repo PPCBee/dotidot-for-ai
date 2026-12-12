@@ -86,5 +86,5 @@ The plugin's directory listing declares that skills send data only to the declar
 ## Before opening a PR
 
 - Raise the skill and plugin versions and add the changelog section; see "Versions and releases" in the README.
-- Run `python3 ../dotidot-ci-tools/scripts/package.py --check --against origin/main` and `claude plugin validate .`; see "Versions and releases" in the README for the `ci-tools` setup.
+- Run `python3 ../dotidot-ci-tools/scripts/package.py --check --against origin/main` and `claude plugin validate .`. See [Set up a contributor checkout](../README.md#set-up-a-contributor-checkout) for the tools worktree.
 - Add or update the smoke scenarios in `docs/testing.md` for changed behavior.

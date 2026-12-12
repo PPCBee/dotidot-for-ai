@@ -74,9 +74,21 @@ The plugin contains no credentials and stores no data. Requests go from your AI 
 | `.github/workflows/package.yml` | Checks pull requests, builds packages, and publishes a release for each new version. |
 | `docs/testing.md` | Static checks and smoke scenarios. |
 | `CHANGELOG.md` | Releases and the skill versions they contain. |
-| `AGENTS.md`, `CLAUDE.md` | Instructions for AI agents working in this repository. |
+| `contributor/` on the `ci-tools` branch | Instructions for AI agents working on the plugin. |
 | `.github/CODEOWNERS`, `.github/pull_request_template.md` | The code owner who approves every change, and the pull request template. |
 | `LICENSE` | MIT license. |
+
+### Set up a contributor checkout
+
+The Claude directory scans the Git tree at the root of `main`. Contributor instructions live on the `ci-tools` branch alongside the packaging tools. From a development checkout, create the tools worktree once and link the two instruction files locally:
+
+```sh
+git worktree add ../dotidot-ci-tools ci-tools   # skip if already set up
+ln -s ../dotidot-ci-tools/contributor/AGENTS.md AGENTS.md
+ln -s ../dotidot-ci-tools/contributor/CLAUDE.md CLAUDE.md
+```
+
+If you already have the tools worktree, update its `ci-tools` branch before creating the links. Git ignores both links. Edit the files in the tools worktree and send changes to `ci-tools`.
 
 ### Versions and releases
 
@@ -86,10 +98,9 @@ The plugin and each skill have their own [semantic version](https://semver.org):
 - **Skill:** `metadata.version` in the skill's `SKILL.md` frontmatter, as a quoted string. Raise the major version for changed behavior or a new account write, the minor version for a new scenario, and the patch version for a wording fix. While the major version is 0, raise the minor version for changed behavior.
 - **Changelog:** a `## [x.y.z] - YYYY-MM-DD` section for each plugin version that names every changed skill with its new version.
 
-Before opening a pull request, check out the `ci-tools` branch next to the repository once, then run the checks from the repository root:
+Before opening a pull request, run the checks from the repository root:
 
 ```sh
-git worktree add ../dotidot-ci-tools ci-tools   # once
 python3 ../dotidot-ci-tools/scripts/package.py --check --against origin/main
 claude plugin validate .
 ```
