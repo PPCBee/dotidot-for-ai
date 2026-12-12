@@ -4,6 +4,8 @@ This branch holds the tooling that checks and packages the Dotidot plugin. The p
 
 `scripts/package.py` validates the shared metadata, requires raised plugin and skill versions for every change, and builds the client-specific ZIP archives.
 
+The `contributor/` directory holds the plugin project's `AGENTS.md` and `CLAUDE.md`. Developers link them into their plugin checkout as described in the development section of the README on `main`. Updates to these files only need a pull request into `ci-tools`.
+
 ## Use
 
 The workflow on `main` checks out this branch at a pinned tag (`ci-tools-v<n>`) into `.tools/` and runs the script against the repository. To run it locally from a checkout of `main`:
@@ -16,7 +18,7 @@ python3 ../dotidot-ci-tools/scripts/package.py          # builds dist/
 
 `--root` points the script at another checkout; it defaults to the current directory.
 
-## Release a change
+## Release a packaging tool change
 
 1. Open a pull request into `ci-tools`.
 2. After the merge, tag the new commit as the next `ci-tools-v<n>` and push the tag.
