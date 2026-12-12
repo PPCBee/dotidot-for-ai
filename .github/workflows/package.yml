@@ -23,6 +23,14 @@ jobs:
           persist-credentials: false
           # The version check compares the PR with its base branch.
           fetch-depth: 0
+      - name: Check the files submitted to the Claude directory
+        run: |
+          instructions=$(git ls-files -- ':(glob,icase)**/CLAUDE.md' ':(glob,icase)**/AGENTS.md')
+          if [ -n "$instructions" ]; then
+            echo "Move these contributor instructions to the ci-tools branch:"
+            echo "$instructions"
+            exit 1
+          fi
       # The checks live on the ci-tools branch, outside the plugin, at a pinned tag.
       - uses: actions/checkout@v7
         with:

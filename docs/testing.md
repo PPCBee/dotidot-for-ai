@@ -10,7 +10,9 @@ claude plugin validate .
 python3 ../dotidot-ci-tools/scripts/package.py
 ```
 
-The first command checks that all manifests share the name, version, description, and MCP endpoint, that every skill has a `metadata.version`, and that changed skills and manifests come with raised versions and a changelog section. The last command builds the archives in `dist/`; check that they contain only the manifests, `README.md`, `docs/testing.md`, and `skills/`.
+The first command checks that all manifests share the name, version, description, and MCP endpoint, that every skill has a `metadata.version`, and that changed skills and manifests come with raised versions and a changelog section. The last command builds the archives in `dist/`.
+
+For directory review, validate a clean checkout of the candidate commit. A contributor checkout can have an ignored local `CLAUDE.md` that triggers a local validation warning. CI checks the tracked tree for both `CLAUDE.md` and `AGENTS.md`. The Claude ZIP should contain only `.claude-plugin/plugin.json`, the icon, `.mcp.json`, `README.md`, `LICENSE`, `docs/testing.md`, and the shared `skills/`.
 
 ## Installation checks
 

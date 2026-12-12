@@ -15,7 +15,7 @@ Every pull request needs a code owner's approval (see `.github/CODEOWNERS`) befo
 Check these yourself and fix or explain what is missing:
 
 - The working tree is clean and `main` is up to date with `origin/main`.
-- The `ci-tools` branch is checked out next to the repository: `git worktree add ../dotidot-ci-tools ci-tools` if `../dotidot-ci-tools` is missing.
+- The tools worktree and the local contributor instructions are in place. Follow [Set up a contributor checkout](../README.md#set-up-a-contributor-checkout) when setting up a new clone.
 - The Dotidot connector is available: call `whoami`. If the tools are missing or sign-in fails, ask the colleague to connect `https://mcp.dotidot.io/mcp` (in Claude Code: `/mcp`, select `dotidot`, sign in) and wait.
 - The colleague can push to the repository. If a push is refused, tell them to ask the code owner for access.
 
